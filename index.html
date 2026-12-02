@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéApp - Práctica de Servidor Web</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav>
+        <button onclick="navigateTo('inicio')" id="nav-inicio" class="active">Inicio</button>
+        <button onclick="navigateTo('detalle')" id="nav-detalle">Buscar Detalle</button>
+        <button onclick="navigateTo('favoritos')" id="nav-favoritos">Favoritos</button>
+    </nav>
+
+    <main>
+        <section id="inicio" class="page active">
+            <h2>Listado de Pokémon</h2>
+            <div id="pokemon-list" class="grid"><p class="empty-msg">Cargando Pokémon...</p></div>
+        </section>
+
+        <section id="detalle" class="page">
+            <h2>Buscar Pokémon</h2>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Ej: pikachu, charizard, 25..." onkeypress="handleEnter(event)">
+                <button onclick="searchPokemon()">Buscar</button>
+            </div>
+            <div id="detail-result"></div>
+        </section>
+
+        <section id="favoritos" class="page">
+            <h2>Mis Pokémon Favoritos</h2>
+            <div id="favorites-list" class="grid"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js" defer></script>
+</body>
+</html>
